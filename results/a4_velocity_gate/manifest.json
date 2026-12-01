@@ -1,0 +1,42 @@
+{
+  "task_id": "track_a4_velocity_activity_gate",
+  "timestamp_utc": "2026-11-30T19:19:59.769699+00:00",
+  "hostname": "hpc-gpu-node",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "numpy_version": "2.5.3",
+  "torch_version": "2.5.1+cu121",
+  "cuda_available": true,
+  "cuda_device_name": "NVIDIA H200 NVL",
+  "git_commit": "UNRESOLVED",
+  "cli_args": {
+    "root": ".",
+    "repo_root": ".",
+    "fit3d_root": "v3_extracted/fit3d",
+    "out_dir": "outputs/antic_revision_v1/a4_velocity_gate",
+    "dev_pred_csv": null,
+    "test_pred_csv": null,
+    "epochs": 20,
+    "cpu": false,
+    "smoke_test": false
+  },
+  "fps": 50.0,
+  "frame_period_ms": 20.0,
+  "dev_subjects": [
+    "fit3d_s03",
+    "fit3d_s04",
+    "fit3d_s07",
+    "fit3d_s08",
+    "fit3d_s10",
+    "fit3d_s11"
+  ],
+  "test_subjects": [
+    "fit3d_s05",
+    "fit3d_s09"
+  ],
+  "elapsed_sec": 888.08,
+  "device": "cuda",
+  "dev_pred_csv": "artifacts/stage4_real/predictions/L2/L2_predictions.csv",
+  "test_pred_csv": "artifacts/stage5_antic2026/test54_L2_predictions.csv",
+  "epochs": 20
+}

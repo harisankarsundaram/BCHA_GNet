@@ -1,0 +1,103 @@
+{
+  "paper": "BCHA-GNet: AI-Driven Fitness Management System for Personalized Exercise Tracking",
+  "venue": "ANTIC 2026 (Major Revision Artifact Release)",
+  "sampling": {
+    "fps": 50.0,
+    "frame_period_ms": 20.0
+  },
+  "cohorts": {
+    "dev6_subjects": [
+      "fit3d_s03",
+      "fit3d_s04",
+      "fit3d_s07",
+      "fit3d_s08",
+      "fit3d_s10",
+      "fit3d_s11"
+    ],
+    "dev6_num_recordings": 162,
+    "dev6_num_gt_internal_boundaries": 677,
+    "test54_subjects": [
+      "fit3d_s05",
+      "fit3d_s09"
+    ],
+    "test54_num_recordings": 54,
+    "test54_num_gt_internal_boundaries": 222,
+    "full8_num_recordings": 216,
+    "full8_num_gt_internal_boundaries": 899,
+    "num_exercises": 17
+  },
+  "causal_feature_representation": {
+    "name": "v_P2",
+    "dim": 51,
+    "joints": 17,
+    "channels": 3,
+    "pelvis_centered_velocity": true,
+    "context_window_k": 40,
+    "context_duration_ms": 800.0
+  },
+  "decoder_configs": {
+    "Config_A": {
+      "name": "Single40_0.5",
+      "type": "single_falling_edge",
+      "sma_window": 40,
+      "tau": 0.5,
+      "min_gap_frames": 10,
+      "nominal_group_delay_ms": 390.0
+    },
+    "Config_B": {
+      "name": "Single10_0.5",
+      "type": "single_falling_edge",
+      "sma_window": 10,
+      "tau": 0.5,
+      "min_gap_frames": 10,
+      "nominal_group_delay_ms": 90.0
+    },
+    "Config_E": {
+      "name": "Single5_0.5",
+      "type": "single_falling_edge",
+      "sma_window": 5,
+      "tau": 0.5,
+      "min_gap_frames": 10,
+      "nominal_group_delay_ms": 40.0
+    },
+    "Config_C": {
+      "name": "Dual10_0.7_0.3",
+      "type": "dual_hysteresis_falling_edge",
+      "sma_window": 10,
+      "tau_high": 0.7,
+      "tau_low": 0.3,
+      "min_gap_frames": 10,
+      "nominal_group_delay_ms": 90.0
+    },
+    "Config_D": {
+      "name": "Dual5_0.7_0.3",
+      "type": "dual_hysteresis_falling_edge",
+      "sma_window": 5,
+      "tau_high": 0.7,
+      "tau_low": 0.3,
+      "min_gap_frames": 10,
+      "nominal_group_delay_ms": 40.0
+    }
+  },
+  "evaluation": {
+    "matching": "exact_1d_hungarian_linear_sum_assignment",
+    "tolerances_ms": [100, 200, 300, 500],
+    "tolerances_frames": {
+      "100": 5,
+      "200": 10,
+      "300": 15,
+      "500": 25
+    },
+    "primary_tolerance_ms": 300,
+    "subject_macro_std_ddof": 0,
+    "seeds_multiseed_b2": [42, 123, 456, 789, 2026],
+    "seeds_full8_loso": [42, 123, 456]
+  },
+  "models": {
+    "L0": {"architecture": "FramewiseRidge", "input_dim": 51},
+    "L1": {"architecture": "CausalTemporalRidge", "context_k": 40, "input_dim": 2040},
+    "L2": {"architecture": "CausalGRU", "input_dim": 51, "hidden_dim": 64, "num_layers": 1, "params": 22529},
+    "L3_Causal": {"architecture": "CausalMSTCN_LeftChomp", "stages": 2, "layers": 3, "hidden_dim": 32, "params": 75009},
+    "Gate_2": {"architecture": "CausalActivityGateGRU", "input_dim": 52, "hidden_dim": 32, "params": 8289}
+  }
+}

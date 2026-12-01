@@ -1,0 +1,6 @@
+# Core scientific & numerical stack (Python >= 3.12, NumPy 2.x compatible)
+numpy>=2.0.0,<3.0.0
+scipy>=1.14.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+torch>=2.5.0

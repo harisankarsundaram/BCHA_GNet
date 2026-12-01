@@ -1,0 +1,44 @@
+{
+  "task_id": "track_a_local",
+  "timestamp_utc": "2026-11-30T04:47:14.081992+00:00",
+  "git_commit": "38053e490ee6efae096f4399cb0ab3c42c21c5da",
+  "cli_args": {
+    "smoke_test": false,
+    "out_dir": "outputs/antic_revision_v1/track_a_local"
+  },
+  "elapsed_sec": 371.4434940814972,
+  "inputs": {
+    "L0": {
+      "path": "artifacts/stage4_real/L0/L0_predictions.csv",
+      "sha256": "e7b4546d1adad68b5e51dd5358713b9574966bb373c75b4f4ba0df642139f801"
+    },
+    "L1": {
+      "path": "artifacts/stage4_real/L1/L1_predictions.csv",
+      "sha256": "7e1e9db6a90a17878bb4e8d73c4fe0b5de552daf735518a09816d1b983dbe061"
+    },
+    "L2": {
+      "path": "artifacts/stage4_real/L2/L2_predictions.csv",
+      "sha256": "b942c58169e4e205672e435cb48b0a9c93da3e759a1b1c8cd7fd874c90aef1a6"
+    },
+    "L3_causal": {
+      "path": "artifacts/stage5_antic2026/L3_causal_predictions.csv",
+      "sha256": "c7d8387b4dc4a0e136482595008f8762bfd4b1424efc044e10cec3a5aa45478e"
+    },
+    "Test54_L2": {
+      "path": "artifacts/stage5_antic2026/test54_L2_predictions.csv",
+      "sha256": "0de679536475488ca8c70905cc4aa5a5c805d99347ee79d8ad91072cc39ce1da"
+    }
+  },
+  "evaluator_source": "scratch/run_milestone_e48_5.py",
+  "parity_check": {
+    "dev_macro_f1_300ms": 0.6965629444387614,
+    "test_macro_f1_300ms": 0.8547244936133823,
+    "expected_dev": 0.6966,
+    "expected_test": 0.8547,
+    "passed": true
+  },
+  "a3_causality_checks": 18,
+  "a3_causality_all_pass": true,
+  "a4_causality_checks": 18,
+  "a4_causality_all_pass": true
+}

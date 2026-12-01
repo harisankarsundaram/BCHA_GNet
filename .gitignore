@@ -1,0 +1,38 @@
+# Bytecode & Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+bcha_env/
+.venv/
+venv/
+.local_libs/
+
+# Raw datasets & large prediction caches (not tracked)
+v3_extracted/
+datasets/
+artifacts/
+outputs/
+*.json.bak
+
+# Model checkpoints & binary arrays
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.pkl
+*.npy
+*.npz
+*.zip
+*.tar.gz
+
+# Logs, manuscripts & local scratch
+*.log
+*.tex
+*.pdf
+*.tmp
+.DS_Store
+Thumbs.db
